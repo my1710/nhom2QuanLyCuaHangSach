@@ -1,0 +1,20 @@
+﻿<h2>🏬 Danh sách kho</h2>
+
+<a asp-action="Create">➕ Thêm kho</a>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Mã kho</th>
+        <th>Tên kho</th>
+        <th>Địa chỉ</th>
+    </tr>
+
+    @foreach (var k in Model)
+    {
+    <tr>
+        <td>@k.MaKho</td>
+        <td>@k.TenKho</td>
+        <td>@k.DiaChi</td>
+    </tr>
+    }
+</table>

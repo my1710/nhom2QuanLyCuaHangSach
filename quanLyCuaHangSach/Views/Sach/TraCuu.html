@@ -1,0 +1,27 @@
+﻿@model List<QuanLyCuaHangSach.Models.Sach>
+
+    <h2>Tìm kiếm sách</h2>
+
+    <form method="get">
+        <input name="TenSach" placeholder="Tên sách" />
+        <input name="TacGia" placeholder="Tác giả" />
+        <input name="GiaTu" placeholder="Giá từ" />
+        <input name="GiaDen" placeholder="Giá đến" />
+        <button type="submit">Tìm</button>
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>Tên sách</th>
+            <th>Tác giả</th>
+            <th>Giá bán</th>
+        </tr>
+        @foreach (var s in Model)
+        {
+        <tr>
+            <td>@s.TenSach</td>
+            <td>@s.TacGia</td>
+            <td>@s.GiaBan</td>
+        </tr>
+        }
+    </table>

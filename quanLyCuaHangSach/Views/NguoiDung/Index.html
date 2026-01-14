@@ -1,0 +1,20 @@
+﻿<h2>👥 Người dùng</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Mã</th>
+        <th>Họ tên</th>
+        <th>Vai trò</th>
+        <th>Trạng thái</th>
+    </tr>
+
+    @foreach (var nd in Model)
+    {
+    <tr>
+        <td>@nd.MaNguoiDung</td>
+        <td>@nd.HoTen</td>
+        <td>@nd.VaiTro</td>
+        <td>@nd.TrangThai</td>
+    </tr>
+    }
+</table>

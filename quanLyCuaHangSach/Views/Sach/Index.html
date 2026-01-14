@@ -1,0 +1,23 @@
+﻿<h2>📚 Danh sách sách</h2>
+
+<table border="1">
+    <tr>
+        <th>Tên sách</th>
+        <th>Giá bán</th>
+        <th>Tồn kho</th>
+        <th>Hành động</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+    <tr>
+        <td>@item.TenSach</td>
+        <td>@item.GiaBan.ToString("N0") VNĐ</td>
+        <td>@item.SoLuongTon</td>
+        <td>
+            <a href="/Sach/Edit/@item.MaSach">Sửa</a> |
+            <a href="/Sach/Delete/@item.MaSach">Xóa</a>
+        </td>
+    </tr>
+    }
+</table>

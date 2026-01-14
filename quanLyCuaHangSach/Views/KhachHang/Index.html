@@ -1,0 +1,22 @@
+﻿<h2>👤 Khách hàng</h2>
+
+<a asp-action="Create">➕ Thêm khách hàng</a>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Mã</th>
+        <th>Tên</th>
+        <th>SĐT</th>
+        <th>Điểm</th>
+    </tr>
+
+    @foreach (var kh in Model)
+    {
+    <tr>
+        <td>@kh.MaKhachHang</td>
+        <td>@kh.TenKhach</td>
+        <td>@kh.SoDienThoai</td>
+        <td>@kh.DiemTichLuy</td>
+    </tr>
+    }
+</table>

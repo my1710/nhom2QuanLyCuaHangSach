@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+
+<form method="get">
+    <input name="tuKhoa" placeholder="Tìm sách..." />
+    <button type="submit">Tìm</button>
+</form>
+
+@foreach (var s in Model)
+{
+    <div>
+        <b>@s.TenSach</b> - @s.GiaBan VNĐ
+        <a href="/Home/ChiTiet/@s.MaSach">Xem</a>
+    </div>
+}
+
+

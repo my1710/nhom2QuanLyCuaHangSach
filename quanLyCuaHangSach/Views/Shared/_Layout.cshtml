@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Book Store Management</title>
+</head>
+<body>
+    <h1>📚 QUẢN LÝ CỬA HÀNG SÁCH</h1>
+
+    <hr />
+
+    <nav>
+        <a asp-controller="Auth" asp-action="Login">Đăng nhập</a> |
+        <a asp-controller="Auth" asp-action="Register">Đăng ký</a> |
+        <a asp-controller="Sach" asp-action="Index">Sách</a> |
+        <a asp-controller="Kho" asp-action="Index">Kho</a> |
+        <a asp-controller="HoaDon" asp-action="Index">Bán hàng</a> |
+        <a asp-controller="KhachHang" asp-action="Index">Khách hàng</a> |
+        <a asp-controller="NguoiDung" asp-action="Index">Người dùng</a> |
+        <a asp-controller="BaoCao" asp-action="Index">Báo cáo</a>
+    </nav>
+
+    <hr />
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <p>Xin chào: @User.Identity.Name</p>
+
+        <ul>
+            <li><a href="/Sach">Quản lý sách</a></li>
+            <li><a href="/HoaDon">Bán hàng</a></li>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <li><a href="/NguoiDung">Quản lý người dùng</a></li>
+                <li><a href="/BaoCao">Báo cáo</a></li>
+            }
+
+            <li><a href="/Auth/Logout">Đăng xuất</a></li>
+        </ul>
+    }
+    else
+    {
+        <a href="/Auth/Login">Đăng nhập</a>
+    }
+
+
+    @RenderBody()
+
+</body>
+</html>

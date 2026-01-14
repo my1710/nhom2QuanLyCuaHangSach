@@ -1,0 +1,33 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+
+    <h2>🧾 Bán hàng</h2>
+
+    <form method="post">
+        <select name="maSach">
+            @foreach (var s in ViewBag.Sachs)
+            {
+            <option value="@s.MaSach">
+                @s.TenSach - @s.GiaBan.ToString("N0") VNĐ
+            </option>
+            }
+        </select>
+
+        <input type="number" name="soLuong" placeholder="Số lượng" />
+
+        <button type="submit">Thanh toán</button>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+    <p style="color:red">@ViewBag.Error</p>
+    }
+
+
+</body>
+</html>
